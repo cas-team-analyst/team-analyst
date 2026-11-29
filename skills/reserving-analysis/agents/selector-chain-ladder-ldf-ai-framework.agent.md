@@ -4,7 +4,7 @@ description: Framework AI LDF selector for chain-ladder reserving across all mea
 color: blue
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 

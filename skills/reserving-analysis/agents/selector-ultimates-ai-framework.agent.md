@@ -4,7 +4,7 @@ description: Framework AI selector for ultimate losses and counts by accident ye
 color: blue
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 

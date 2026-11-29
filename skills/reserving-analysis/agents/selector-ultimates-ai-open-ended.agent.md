@@ -4,7 +4,7 @@ description: Open-ended AI selector for ultimate losses and counts by accident y
 color: purple
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 

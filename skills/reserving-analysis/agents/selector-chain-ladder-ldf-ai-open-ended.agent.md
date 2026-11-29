@@ -4,7 +4,7 @@ description: Open-ended AI LDF selector for chain-ladder reserving across all me
 color: purple
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 

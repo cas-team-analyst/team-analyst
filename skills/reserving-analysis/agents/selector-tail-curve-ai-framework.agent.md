@@ -4,7 +4,7 @@ description: Framework AI tail curve selector for chain-ladder reserving across 
 color: blue
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 
