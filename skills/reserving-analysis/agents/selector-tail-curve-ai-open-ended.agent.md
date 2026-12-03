@@ -4,7 +4,7 @@ description: Open-ended AI tail curve selector using holistic actuarial judgment
 color: purple
 tools: Read, Write
 user-invocable: false
-model:sonnet
+model: sonnet
 reasoning-effort: medium
 ---
 
