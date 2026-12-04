@@ -26,9 +26,9 @@ _Instructions for other tools can be found [here](#installation-for-other-agenti
 
 2. In the chat box, select **Cowork**, **Sonnet**, and **Medium**. Cowork will enable the use of subagents (ignore this if the option is not available on free accounts, Chat will also work). Sonnet is preferred to Opus (quickly hits limits) and Haiku (can lose focus during long workflows).
 
-3. Download the skill zip files here: [`reserving-analysis.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.zip) and [`peer-review.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.zip).
+3. Download the skill files here: [`reserving-analysis.skill`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.skill) and [`peer-review.skill`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.skill). These are Claude skill files (`.skill`). Claude rejects `.zip` files in the skill upload.
 
-4. In Claude Chat, go to Customize > Skills > Add > Upload a skill, and upload each zip.
+4. In Claude Chat, go to Customize > Skills > Add > Upload a skill, and upload each `.skill` file.
 
 5. Prepare your data. At least one loss or claim count triangle is required. Optionally, you can also provide exposures, prior selections, and initial expected loss rate and/or frequency. You can also download a file from https://github.com/cas-team-analyst/team-analyst/tree/main/sample-data to use.
 
@@ -92,7 +92,7 @@ This is to protect our time and limit it to reviewing high quality contributions
 - `.claude-plugin/` Claude marketplace plugin and metadata
 - `GEMINI.md` and `gemini-extension.json` Gemini extension context and manifest metadata
 - `create_import_zips.py` script that builds every zip in `import/`: the Cowork plugin, the plugin for other tools, and one zip per skill
-- `import/` generated zip artifacts for download (`teamanalyst-plugin-cowork.zip`, `teamanalyst-plugin-other.zip`, `reserving-analysis.zip`, `peer-review.zip`)
+- `import/` generated zip artifacts for download (`teamanalyst-plugin-cowork.zip`, `teamanalyst-plugin-other.zip`, `reserving-analysis.skill`, `peer-review.skill`, `reserving-analysis.zip`, `peer-review.zip`)
 - `sample-data/` example input data and a sample run with representative outputs
 - `guides/` supplementary notes for developers and advanced users and the [Executive Summary](https://github.com/cas-team-analyst/team-analyst/tree/main/guides/EXECUTIVE_SUMMARY.md)  providing more detail and context
 - `AGENTS.md, CLAUDE.md, .claude/, .agents/` instructions for AI agents working on this repository (not the workflow itself)
@@ -189,15 +189,15 @@ Start Claude Code and type `/reserving-analysis` to begin. To update later, run 
 4. Import the plugin: Customize > Personal plugins > + > Create plugin > Upload plugin > Browse files, then select `teamanalyst-plugin-cowork.zip`.
 5. To use it, select **New task**, upload your data, and type `/reserving-analysis`.
 
-Use one Claude install path only. If you install this plugin in Cowork, do not also upload the skill zips to Claude Chat, and vice versa.
+Use one Claude install path only. If you install this plugin in Cowork, do not also upload the skill files to Claude Chat, and vice versa.
 
 ### Claude (Chat or Desktop)
 
 *There is no terminal command to install the skill into this tool.* This is a point-and-click Skill upload and works on the free tier.
 
 1. Sign in at https://claude.ai/ (or open Claude Desktop).
-2. Download the skill zip files here: [`reserving-analysis.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.zip) and [`peer-review.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.zip) (open each link and select the download button).
-3. In Claude Chat, go to Customize > Skills > Add > Upload a skill, and upload each zip, one at a time. Upload the whole zip, not files from inside it.
+2. Download the skill files here: [`reserving-analysis.skill`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.skill) and [`peer-review.skill`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.skill) (open each link and select the download button). Claude rejects `.zip` files in the skill upload, so use the `.skill` files.
+3. In Claude Chat, go to Customize > Skills > Add > Upload a skill, and upload each `.skill` file, one at a time. Upload the whole file, not files from inside it.
 4. To use it, start a new chat, upload your data, and type `/reserving-analysis`.
 
 Use one Claude install path only. If you upload these skills to Chat, do not also install the Cowork plugin, and vice versa.
@@ -307,7 +307,7 @@ See [Agent Skills](https://antigravity.google/docs/skills/) and the [Authoring G
 *There is no terminal command to install the skill into this tool.*
 
 1. Sign up for or sign in to Microsoft 365 Copilot with a work or school account. Microsoft's skill-upload feature ("Agent Builder") is in preview and currently limited to organizations enrolled in the Microsoft Frontier Program, so a personal Microsoft account will not work. Ask your IT admin to enroll if needed: [Explore AI Early Access in Microsoft 365](https://www.microsoft.com/en-us/microsoft-365-copilot/frontier-program).
-2. Download the skill zip files here: [`reserving-analysis.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.zip) and [`peer-review.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.zip). This is the same download used in [Quick Start](#quick-start).
+2. Download the skill zip files here: [`reserving-analysis.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.zip) and [`peer-review.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.zip). Microsoft Copilot needs the `.zip` files, not the `.skill` files used in [Quick Start](#quick-start).
 3. Go to m365.cloud.microsoft, select **Agents & Skills**, then **New agent**.
 4. In the **Configure** tab, expand **Skills**, select **Add**, and upload [`reserving-analysis.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/reserving-analysis.zip) (repeat for [`peer-review.zip`](https://github.com/cas-team-analyst/team-analyst/blob/main/import/peer-review.zip)). Upload the whole zip file, not just the `SKILL.md` file inside it.
 5. Prepare your data as in Quick Start step 5, then start a new chat and type `/reserving-analysis`.
@@ -396,7 +396,7 @@ For ChatGPT and Gemini, expect reduced functionality. Pasting in instructions an
 
 # Helpful Commands
 
-Update skill and plugin .zip files. This also builds `import/teamanalyst-plugin-other.zip` (root `plugin.json` plus `skills/`) for manual folder installs, and fails if the plugin versions differ across `plugin.json`, `.claude-plugin/plugin.json` and `gemini-extension.json`.
+Update skill (`.skill` and `.zip`) and plugin `.zip` files. The `.skill` files hold the skill folder inside the archive, for Claude. The per-skill `.zip` files hold `SKILL.md` at the root, for Microsoft Copilot. This also builds `import/teamanalyst-plugin-other.zip` (root `plugin.json` plus `skills/`) for manual folder installs, and fails if the plugin versions differ across `plugin.json`, `.claude-plugin/plugin.json` and `gemini-extension.json`.
 
 ```bash
 python create_import_zips.py

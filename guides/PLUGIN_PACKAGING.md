@@ -24,8 +24,8 @@ This repo ships a root `skills/` folder and a root `plugin.json`, so most tools 
 |------|--------|---------------|--------|
 | Claude Code | `.claude-plugin/plugin.json` and `marketplace.json` | `claude plugin marketplace add cas-team-analyst/team-analyst`, then `claude plugin install team-analyst@team-analyst`. `--scope user` (default), `project` or `local` | Verified against the installed CLI. ([docs](https://code.claude.com/docs/en/plugin-marketplaces)) |
 | Claude Cowork | Zip of `.claude-plugin/`, `skills/`, `agents/` | Upload `import/teamanalyst-plugin-cowork.zip` | Built by `create_import_zips.py`. |
-| Claude Chat or Desktop | Per-skill zip | Upload `import/<skill>.zip` as a Skill | Built by `create_import_zips.py`. |
-| Microsoft Copilot | Per-skill zip, `SKILL.md` at zip root | Upload `import/<skill>.zip` in Agent Builder | Uses the same per-skill zips. |
+| Claude Chat or Desktop | Per-skill `.skill` (zip with the skill folder as the single top-level entry) | Upload `import/<skill>.skill` as a Skill | Built by `create_import_zips.py`. The picker rejects `.zip`. |
+| Microsoft Copilot | Per-skill zip, `SKILL.md` at zip root | Upload `import/<skill>.zip` in Agent Builder | Built by `create_import_zips.py`. Not the `.skill` file. |
 | Codex | Root `plugin.json` (Agent Plugins) or `.codex-plugin/plugin.json`. Marketplace at `.agents/plugins/marketplace.json` | `codex plugin marketplace add cas-team-analyst/team-analyst`, then `/plugins` | Not tested. Docs say marketplace entries need `policy` fields the Claude marketplace file lacks. Community repos ship a separate `.agents/plugins/marketplace.json`. ([docs](https://developers.openai.com/plugins/build/plugins)) |
 | GitHub Copilot CLI | Root `plugin.json`, or `.github/plugin/marketplace.json`, or `.claude-plugin/marketplace.json` | `copilot plugin install cas-team-analyst/team-analyst`, or `copilot plugin marketplace add` then `copilot plugin install team-analyst@team-analyst` | Not tested. ([docs](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace)) |
 | VS Code (Copilot) | Root `plugin.json` with the Agent Plugins `$schema`, or `.claude-plugin/plugin.json` | Command palette "Chat: Install Plugin From Source" with the repo URL, or add the repo to `chat.plugins.marketplaces` | Not tested. ([docs](https://code.visualstudio.com/docs/agent-customization/agent-plugins)) |
@@ -46,7 +46,8 @@ Windsurf and Cline are out of scope.
 |-----|----------|---------|
 | `teamanalyst-plugin-cowork.zip` | `.claude-plugin/` (without `marketplace.json`), `skills/`, and the selector agents copied to `agents/` as `selector-x.md` | Claude Cowork |
 | `teamanalyst-plugin-other.zip` | Root `plugin.json` and `skills/`, with the selector agents left in `skills/reserving-analysis/agents/` as `selector-x.agent.md` | Cursor local folder, Antigravity IDE, and other tools that read Agent Plugins |
-| `reserving-analysis.zip`, `peer-review.zip` | One skill's contents at the zip root | Claude Chat or Desktop, Microsoft Copilot |
+| `reserving-analysis.skill`, `peer-review.skill` | Same files as the per-skill zips, inside one top-level folder named after the skill | Claude Chat or Desktop |
+| `reserving-analysis.zip`, `peer-review.zip` | One skill's contents at the zip root | Microsoft Copilot (Gemini app skill upload is untested) |
 
 All zips exclude `__pycache__/`, `.pytest_cache/`, `.pyc` files and `conftest.py`. The script stops with an error if `version` differs across `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (when a plugin entry has one) and `gemini-extension.json`.
 

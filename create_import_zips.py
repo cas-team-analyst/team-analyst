@@ -3,8 +3,10 @@
 #  import/teamanalyst-plugin-cowork.zip  Claude Cowork plugin (.claude-plugin/, skills/, agents/)
 #  import/teamanalyst-plugin-other.zip   Agent Plugins 1.0 folder (plugin.json, skills/) for Cursor,
 #                                        Antigravity IDE, and other tools that read that format
+#  import/<skill>.skill                  One archive per skill with the skill folder as the single top-level
+#                                        entry (<skill>/SKILL.md), for Claude Chat/Desktop
 #  import/<skill>.zip                    One zip per skill with the skill contents at the zip root,
-#                                        for Claude Chat/Desktop and Microsoft Copilot Agent Builder
+#                                        for Microsoft Copilot Agent Builder and the Gemini app
 #
 # Fails if the plugin versions differ across manifests.
 #
@@ -103,8 +105,9 @@ def main():
     skill_dirs = sorted(p.parent for p in SKILLS_DIR.glob("*/SKILL.md"))
     for skill_dir in skill_dirs:
         write_zip(OUTPUT_DIR / f"{skill_dir.name}.zip", collect_dir(skill_dir))
+        write_zip(OUTPUT_DIR / f"{skill_dir.name}.skill", collect_dir(skill_dir, skill_dir.name + "/"))
 
-    print(f"\nTotal zips: {2 + len(skill_dirs)}")
+    print(f"\nTotal archives: {2 + 2 * len(skill_dirs)}")
 
 
 if __name__ == "__main__":

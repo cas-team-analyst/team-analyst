@@ -41,7 +41,7 @@ The selector files in `skills/reserving-analysis/agents/` are custom subagents c
 | `skills/reserving-analysis/agents/*.agent.md` | Selector custom subagents. Update these when the decision framework changes. |
 | `README.md` | User-facing install and usage documentation. |
 | `skills/reserving-analysis/scripts/` | Python helper scripts the workflow runs, with their own `tests/` and `requirements.txt`. |
-| `create_import_zips.py` | Builds every zip in `import/` (Cowork plugin, other-tools plugin, one zip per skill) and controls what each includes. |
+| `create_import_zips.py` | Builds every zip in `import/` (Cowork plugin, other-tools plugin, one `.skill` and one `.zip` per skill) and controls what each includes. |
 | `guides/` | Supporting docs linked from the README (data privacy, selection customization, developer notes, executive summary). |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace metadata for the full bundle install. |
 | `.claude-plugin/plugin.json` | Claude plugin package metadata. |
@@ -55,7 +55,8 @@ The selector files in `skills/reserving-analysis/agents/` are custom subagents c
 |------|--------------------|
 | `import/teamanalyst-plugin-cowork.zip` | Built locally by `create_import_zips.py`. Bundles `.claude-plugin/` and copies the selector agents to `agents/`. |
 | `import/teamanalyst-plugin-other.zip` | Built by `create_import_zips.py`. Root `plugin.json` plus `skills/`, for unzipping into `~/.cursor/plugins/local/`, `~/.gemini/config/plugins/` or `.agents/plugins/`. |
-| `import/reserving-analysis.zip`, `import/peer-review.zip` | Built locally by `create_import_zips.py`. Skill folder contents at the zip root, for upload in Claude Chat or Desktop and Microsoft Copilot. |
+| `import/reserving-analysis.skill`, `import/peer-review.skill` | Built locally by `create_import_zips.py`. Zip archive with the skill folder as the single top-level entry, for upload in Claude Chat or Desktop (its picker rejects `.zip`). |
+| `import/reserving-analysis.zip`, `import/peer-review.zip` | Built locally by `create_import_zips.py`. Skill folder contents at the zip root, for upload in Microsoft Copilot. |
 
 Rebuild all zips from the project root:
 
@@ -77,7 +78,7 @@ Current packaging rules:
 2. That plugin should include the full `skills/` tree (which now includes the subagents)
 3. Gemini installs the repo as one extension via `gemini-extension.json` + `GEMINI.md`
 4. `npx skills add` targets the repo and installs the TeamAnalyst skill folders for supported agents
-5. The Cowork plugin zip and the per-skill upload zips are built locally with the scripts above
+5. The Cowork plugin zip and the per-skill upload files (`.skill` and `.zip`) are built locally with the scripts above
 
 When changing packaging behavior:
 
@@ -110,7 +111,7 @@ How TeamAnalyst reaches each agent type:
 | Agent | Mechanism | Auto-activates? |
 |-------|-----------|-----------------|
 | Claude Code | Marketplace plugin from `.claude-plugin/` | No guaranteed auto-activation; user invokes TeamAnalyst skills on demand |
-| Claude Chat or Desktop | Upload `import/*.zip` as Skills (README Quick Start) | No, user invokes skills as needed |
+| Claude Chat or Desktop | Upload `import/*.skill` as Skills (README Quick Start) | No, user invokes skills as needed |
 | Claude Cowork | `import/teamanalyst-plugin-cowork.zip` | No, user invokes skills as needed |
 | Codex | `npx skills add cas-team-analyst/team-analyst -a codex`. Plugin: `codex plugin marketplace add cas-team-analyst/team-analyst` (docs-based, untested) | No, user invokes with `$reserving-analysis` |
 | Gemini CLI | Extension with `GEMINI.md` context file. Retired by Google for free and individual users on 2026-06-18, still works for Enterprise and paid API key users | Yes, context file loads the skill bundle |
